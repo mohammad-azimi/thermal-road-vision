@@ -1,0 +1,37 @@
+{
+  "model": "YOLOv8n",
+  "checkpoint": "best.pt",
+  "test_split": "FLIR-Aligned published validation",
+  "test_frames": 1013,
+  "image_size": 384,
+  "device": "cuda:0",
+  "torch": "2.7.1+cu118",
+  "ultralytics": "8.3.228",
+  "map50": 0.45909395814569837,
+  "map50_95": 0.23796192899954113,
+  "precision": 0.582307256783737,
+  "recall": 0.41767690012864017,
+  "per_class": {
+    "person": {
+      "ap50": 0.5205765047268762,
+      "ap50_95": 0.23302650721986057,
+      "precision": 0.6983955568702036,
+      "recall": 0.4319898823441703,
+      "test_instances": 4106
+    },
+    "car": {
+      "ap50": 0.7088033819797385,
+      "ap50_95": 0.42794050605232653,
+      "precision": 0.7232368279358137,
+      "recall": 0.6357111562699206,
+      "test_instances": 4123
+    },
+    "bicycle": {
+      "ap50": 0.1479019877304805,
+      "ap50_95": 0.05291877372643635,
+      "precision": 0.3252893855451934,
+      "recall": 0.1853296617718297,
+      "test_instances": 359
+    }
+  }
+}
