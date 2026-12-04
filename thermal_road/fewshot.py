@@ -24,6 +24,7 @@ EXTRACTORS = ("hog", "resnet18")
 EXTRACTOR_NAMES = {"hog": "HOG", "resnet18": "Frozen ResNet-18"}
 COLORS = {"hog": "#527599", "resnet18": "#087f74"}
 CROP_SIZE = 128
+MIN_CROP_SIDE = 12
 
 
 def crop_pixels(image, xyxy):
@@ -167,7 +168,7 @@ def plot_results(summary, confusions, output):
     plt.close(fig)
 
 
-def run(data_dir, output, episodes=30, seed=7, min_side=12, batch_size=64, device="cpu"):
+def run(data_dir, output, episodes=30, seed=7, min_side=MIN_CROP_SIDE, batch_size=64, device="cpu"):
     if episodes < 2 or min_side < 1 or batch_size < 1:
         raise ValueError("Use at least two support draws and positive crop and batch sizes.")
     output.mkdir(parents=True, exist_ok=True)
@@ -245,7 +246,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("runs/fewshot"))
     parser.add_argument("--episodes", type=int, default=30)
     parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--min-side", type=int, default=12)
+    parser.add_argument("--min-side", type=int, default=MIN_CROP_SIDE)
     parser.add_argument("--batch", type=int, default=64)
     parser.add_argument("--device", default="auto", help="auto, cpu, or a CUDA device such as cuda:0")
     parser.add_argument("--threads", type=int, default=6)

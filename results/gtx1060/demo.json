@@ -1,0 +1,149 @@
+{
+  "image": "FLIR_09488_PreviewData.jpeg",
+  "classes": [
+    "person",
+    "car",
+    "bicycle"
+  ],
+  "detector_confidence_threshold": 0.25,
+  "image_width": 640,
+  "image_height": 512,
+  "detector_input_size": 384,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "ad860b50be7f4a8842a0947a0a8bae1d8c959e6fcad62871fd183560ad39dab9",
+  "inference_device": "cuda:0",
+  "fewshot_shots": 10,
+  "fewshot_score": "cosine similarity",
+  "prototype_source": "demo_support.json",
+  "render_mode": "boxes-only",
+  "reference_boxes": [
+    {
+      "class_id": 1,
+      "xyxy": [
+        26,
+        225,
+        77,
+        259
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        331,
+        208,
+        347,
+        258
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        318,
+        208,
+        336,
+        258
+      ]
+    },
+    {
+      "class_id": 0,
+      "xyxy": [
+        205,
+        141,
+        315,
+        428
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        145,
+        361,
+        225,
+        439
+      ]
+    },
+    {
+      "class_id": 2,
+      "xyxy": [
+        244,
+        316,
+        360,
+        424
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "xyxy": [
+        212,
+        136,
+        319,
+        421
+      ],
+      "detector_class": 0,
+      "detector_confidence": 0.9684529900550842,
+      "fewshot_class": 0,
+      "fewshot_similarity": 0.7141238451004028
+    },
+    {
+      "xyxy": [
+        26,
+        223,
+        76,
+        256
+      ],
+      "detector_class": 1,
+      "detector_confidence": 0.6965075731277466,
+      "fewshot_class": 1,
+      "fewshot_similarity": 0.8112201690673828
+    },
+    {
+      "xyxy": [
+        147,
+        360,
+        217,
+        439
+      ],
+      "detector_class": 2,
+      "detector_confidence": 0.4607056677341461,
+      "fewshot_class": 1,
+      "fewshot_similarity": 0.5804659724235535
+    },
+    {
+      "xyxy": [
+        322,
+        211,
+        341,
+        256
+      ],
+      "detector_class": 0,
+      "detector_confidence": 0.44516757130622864,
+      "fewshot_class": 0,
+      "fewshot_similarity": 0.8118157982826233
+    },
+    {
+      "xyxy": [
+        286,
+        349,
+        359,
+        419
+      ],
+      "detector_class": 2,
+      "detector_confidence": 0.26566991209983826,
+      "fewshot_class": 1,
+      "fewshot_similarity": 0.595060408115387
+    },
+    {
+      "xyxy": [
+        188,
+        189,
+        238,
+        269
+      ],
+      "detector_class": 1,
+      "detector_confidence": 0.2613920569419861,
+      "fewshot_class": 2,
+      "fewshot_similarity": 0.7253962755203247
+    }
+  ]
+}
