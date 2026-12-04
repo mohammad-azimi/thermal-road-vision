@@ -31,6 +31,16 @@ YOLOv8n reached **46.28% mAP50** and **23.83% mAP50–95** on 1,013 held-out the
 
 Cars had the highest AP. Bicycles had the lowest AP in this run. In test frame FLIR_09354 the detector matched the two cars and the person at the demo confidence threshold of 0.25 and missed the bicycle next to the person. In FLIR_09488 the detector matched at least one object of each class, and the few-shot classifier relabeled the detected bicycle crop as a car. [Held-out metrics](results/detection_metrics.json) · [Training log](results/detector_training.csv)
 
+### GTX 1060 benchmark on Windows
+
+The GPU run fine-tuned YOLOv8n on the same 1,024 training frames at 384 pixels with batch size 8. Eight epochs took approximately 4 minutes and 23 seconds on an NVIDIA GeForce GTX 1060 (6 GB) with PyTorch 2.7.1 and CUDA 11.8. The evaluation on 1,013 held-out thermal frames with 8,588 labeled objects reached **45.91% mAP50** and **23.80% mAP50–95**. [Held-out metrics](results/gtx1060/detection_metrics.json) · [Training log](results/gtx1060/detector_training.csv)
+
+| Class | AP50 | AP50–95 |
+| --- | ---: | ---: |
+| Person | 52.1% | 23.3% |
+| Car | 70.9% | 42.8% |
+| Bicycle | 14.8% | 5.29% |
+
 ## Experimental protocol
 
 | Split | Thermal frames | Person boxes | Car boxes | Bicycle boxes |
