@@ -1,0 +1,54 @@
+{
+  "dataset": "FLIR-Aligned (Zhang et al.)",
+  "seed": 42,
+  "classes": [
+    "person",
+    "car",
+    "bicycle"
+  ],
+  "validation_frame_id_blocks": [
+    6,
+    22,
+    26,
+    28,
+    35,
+    57,
+    63,
+    71
+  ],
+  "validation_block_width": 64,
+  "validation_guard_ids": 8,
+  "near_duplicate_max_dhash_distance": 4,
+  "splits": {
+    "test": {
+      "frames": 1013,
+      "boxes": {
+        "person": 4106,
+        "car": 4123,
+        "bicycle": 359
+      },
+      "duplicate_boxes_removed": 3,
+      "cross_split_duplicates_skipped": 0
+    },
+    "val": {
+      "frames": 297,
+      "boxes": {
+        "person": 656,
+        "car": 1112,
+        "bicycle": 477
+      },
+      "duplicate_boxes_removed": 0,
+      "cross_split_duplicates_skipped": 0
+    },
+    "train": {
+      "frames": 1024,
+      "boxes": {
+        "person": 2173,
+        "car": 5474,
+        "bicycle": 507
+      },
+      "duplicate_boxes_removed": 0,
+      "cross_split_duplicates_skipped": 0
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "person": [
+    {
+      "frame": "FLIR_04796_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_07282_PreviewData",
+      "object_index": 6
+    },
+    {
+      "frame": "FLIR_05452_PreviewData",
+      "object_index": 9
+    },
+    {
+      "frame": "FLIR_06578_PreviewData",
+      "object_index": 1
+    },
+    {
+      "frame": "FLIR_04420_PreviewData",
+      "object_index": 9
+    },
+    {
+      "frame": "FLIR_02858_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_07680_PreviewData",
+      "object_index": 8
+    },
+    {
+      "frame": "FLIR_01776_PreviewData",
+      "object_index": 2
+    },
+    {
+      "frame": "FLIR_02584_PreviewData",
+      "object_index": 18
+    },
+    {
+      "frame": "FLIR_04977_PreviewData",
+      "object_index": 0
+    }
+  ],
+  "car": [
+    {
+      "frame": "FLIR_05452_PreviewData",
+      "object_index": 5
+    },
+    {
+      "frame": "FLIR_04276_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_08530_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_03519_PreviewData",
+      "object_index": 4
+    },
+    {
+      "frame": "FLIR_03163_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_05415_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_03569_PreviewData",
+      "object_index": 2
+    },
+    {
+      "frame": "FLIR_03349_PreviewData",
+      "object_index": 14
+    },
+    {
+      "frame": "FLIR_04159_PreviewData",
+      "object_index": 7
+    },
+    {
+      "frame": "FLIR_08685_PreviewData",
+      "object_index": 0
+    }
+  ],
+  "bicycle": [
+    {
+      "frame": "FLIR_06574_PreviewData",
+      "object_index": 4
+    },
+    {
+      "frame": "FLIR_02560_PreviewData",
+      "object_index": 1
+    },
+    {
+      "frame": "FLIR_03194_PreviewData",
+      "object_index": 8
+    },
+    {
+      "frame": "FLIR_02808_PreviewData",
+      "object_index": 0
+    },
+    {
+      "frame": "FLIR_04231_PreviewData",
+      "object_index": 9
+    },
+    {
+      "frame": "FLIR_03280_PreviewData",
+      "object_index": 6
+    },
+    {
+      "frame": "FLIR_07462_PreviewData",
+      "object_index": 11
+    },
+    {
+      "frame": "FLIR_02651_PreviewData",
+      "object_index": 11
+    },
+    {
+      "frame": "FLIR_05589_PreviewData",
+      "object_index": 2
+    },
+    {
+      "frame": "FLIR_02550_PreviewData",
+      "object_index": 12
+    }
+  ]
+}

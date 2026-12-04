@@ -1,0 +1,8 @@
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.3.228
+numpy>=1.26,<2.4
+opencv-python>=4.8,<5
+Pillow>=10,<14
+matplotlib>=3.8,<4
+threadpoolctl>=3.3,<4
