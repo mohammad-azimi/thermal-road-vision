@@ -10,6 +10,7 @@ from ultralytics import YOLO
 
 from .data import CLASSES, read_manifest, write_json
 from .detector import IMAGE_SIZE
+from .device import resolve_device
 from .fewshot import ResNetFeatures, crop_pixels
 
 CLASS_COLORS = ("#ffae43", "#63ceff", "#83e1a3")
@@ -145,11 +146,12 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("runs/demo/thermal_demo.png"))
     parser.add_argument("--data", type=Path, help="Prepared dataset for showing the reference boxes")
     parser.add_argument("--imgsz", type=int, default=IMAGE_SIZE)
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--device", default="auto", help="auto, cpu, or a CUDA device such as cuda:0")
     parser.add_argument("--conf", type=float, default=0.25)
     args = parser.parse_args()
     torch.set_num_threads(6)
-    run(args.image, args.weights, args.prototypes, args.output, args.data, args.imgsz, args.device, args.conf)
+    run(args.image, args.weights, args.prototypes, args.output, args.data, args.imgsz,
+        resolve_device(args.device), args.conf)
 
 
 if __name__ == "__main__":

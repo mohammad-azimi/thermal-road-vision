@@ -51,9 +51,29 @@ Use 64-bit Python 3.12. The reference experiment ran on CPU with PyTorch 2.7.1, 
 ```cmd
 py -3.12 -m venv .venv
 .venv\Scripts\activate.bat
+```
+
+For a GeForce GTX 1060 with a compatible NVIDIA driver, install the CUDA 11.8 wheels and run a small CUDA operation to verify the setup.
+
+```cmd
+nvidia-smi
+python -m pip install "torch==2.7.1+cu118" "torchvision==0.22.1+cu118" --index-url https://download.pytorch.org/whl/cu118
+python -c "import torch; print(torch.__version__, torch.version.cuda); print(torch.cuda.get_device_name(0)); print(torch.ones(2, device='cuda:0').sum().item())"
+```
+
+For a CPU installation, use the CPU wheels.
+
+```cmd
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
+```
+
+Install the project dependencies after selecting the PyTorch build.
+
+```cmd
 python -m pip install -r requirements.txt
 ```
+
+The few-shot ResNet, detector training and evaluation, and demo print the selected device at startup. They select CUDA when PyTorch can access it and use the CPU otherwise. To reproduce the CPU reference, pass `--device cpu`. For a run that requires CUDA, pass `--device cuda:0`.
 
 Download the authors' `aligned.zip` and place it in the repository root. The archive is 1.36 GB and its SHA-256 is `1771794405fcbbb90a7d898845bfe551e3f3f52b5ffae7185a88cb8c356e74ff`. Third-party training data is obtained from its source. [Author release](https://github.com/CalayZhou/Multispectral-Pedestrian-Detection-Resource/issues/6) · [Author download](https://drive.google.com/file/d/1xHDMGl6HJZwtarNWkEV3T4O9X4ZQYz2Y/view) · [Identical mirror](https://huggingface.co/datasets/jsonhash/FLIR_aligned/resolve/main/aligned.zip?download=true)
 
@@ -67,6 +87,13 @@ python -m thermal_road.demo --data data/flir --image data/flir/images/test/FLIR_
 ```
 
 TorchVision fetches the ResNet-18 encoder weights on first use. New experiment files go to `runs/`. The command-line `--output` option can select a fresh directory for an additional run. The demo writes a PNG and machine-readable predictions. Re-run it with `FLIR_09354_PreviewData.jpeg` to see the missed bicycle described above.
+
+To train and evaluate a GPU run in its own directory, start with a batch size of eight on the GTX 1060.
+
+```cmd
+python -m thermal_road.detector train --model yolov8n.pt --device cuda:0 --batch 8 --output runs/detector_gpu
+python -m thermal_road.detector evaluate --device cuda:0 --batch 8 --output runs/detector_gpu --weights runs/detector_gpu/train/weights/best.pt
+```
 
 ## Data and model references
 

@@ -17,6 +17,7 @@ import torch
 from torchvision.models import ResNet18_Weights, resnet18
 
 from .data import CLASSES, read_manifest, write_json
+from .device import resolve_device
 
 SHOT_COUNTS = (1, 5, 10)
 EXTRACTORS = ("hog", "resnet18")
@@ -246,12 +247,12 @@ def main():
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--min-side", type=int, default=12)
     parser.add_argument("--batch", type=int, default=64)
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--device", default="auto", help="auto, cpu, or a CUDA device such as cuda:0")
     parser.add_argument("--threads", type=int, default=6)
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
     cv2.setNumThreads(1)
-    run(args.data, args.output, args.episodes, args.seed, args.min_side, args.batch, args.device)
+    run(args.data, args.output, args.episodes, args.seed, args.min_side, args.batch, resolve_device(args.device))
 
 
 if __name__ == "__main__":

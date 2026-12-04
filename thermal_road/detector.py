@@ -13,6 +13,7 @@ import ultralytics
 from ultralytics import YOLO
 
 from .data import CLASSES, read_manifest, write_json
+from .device import resolve_device
 
 IMAGE_SIZE = 384
 EPOCHS = 8
@@ -130,18 +131,19 @@ def main():
         subcommand.add_argument("--output", type=Path, default=Path("runs/detector"))
         subcommand.add_argument("--batch", type=int, default=BATCH_SIZE)
         subcommand.add_argument("--imgsz", type=int, default=IMAGE_SIZE)
-        subcommand.add_argument("--device", default="cpu")
+        subcommand.add_argument("--device", default="auto", help="auto, cpu, or a CUDA device such as cuda:0")
         subcommand.add_argument("--workers", type=int, default=0)
     fit.add_argument("--model", default="yolov8n.pt")
     fit.add_argument("--epochs", type=int, default=EPOCHS)
     fit.add_argument("--seed", type=int, default=SEED)
     score.add_argument("--weights", type=Path, default=Path("runs/detector/train/weights/best.pt"))
     args = parser.parse_args()
+    device = resolve_device(args.device)
     if args.command == "train":
         train(args.data, args.output, args.model, args.epochs, args.batch, args.imgsz,
-              args.device, args.seed, args.workers)
+              device, args.seed, args.workers)
     else:
-        evaluate(args.data, args.output, args.weights, args.batch, args.imgsz, args.device, args.workers)
+        evaluate(args.data, args.output, args.weights, args.batch, args.imgsz, device, args.workers)
 
 
 if __name__ == "__main__":
