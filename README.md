@@ -4,6 +4,20 @@ Thermal road-scene perception for people, cars and bicycles. The project include
 
 ## Results
 
+### Combined YOLO and few-shot demo
+
+This held-out FLIR-Aligned frame is shown as reference boxes, YOLOv8n detections, and 10-shot ResNet-18 labels on the same detected crops. The first score is detector confidence and the second is cosine similarity to a class prototype. [Prediction boxes and scores](results/gtx1060/demo.json)
+
+![Reference boxes, YOLO detections and few-shot labels on frame FLIR 09488](results/gtx1060/demo.png)
+
+Run the preview after preparing the dataset and training the GTX 1060 model. The support manifest contains the ten labeled training crops per class used to build the prototypes for this example.
+
+```cmd
+python -m thermal_road.demo --data data/flir --image data/flir/images/test/FLIR_09488_PreviewData.jpeg --weights runs/detector_gpu/train/weights/best.pt --support results/demo_support.json --output results/gtx1060/demo.png --boxes-only
+```
+
+The coordinate grid shows each box in its original frame position. The default drawing mode overlays the same predictions on the thermal image.
+
 ### Few-shot thermal classification
 
 Balanced accuracy on 8,514 held-out object crops, shown as mean ± sample standard deviation over 30 support draws. Both feature extractors used the same reference boxes and support examples.
